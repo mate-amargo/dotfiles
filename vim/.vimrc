@@ -192,7 +192,9 @@ command AccentsConvert %s/\\'a/á/g | %s/\\'e/é/g | %s/\\'i/í/g | %s/\\'o/ó/g
 cnoremap w!! execute 'silent! write !sudo tee % >/dev/null' <bar> edit!
 
 " VimWiki Settings
-let g:vimwiki_list = [{'path': '~/docs/vimwiki', 'syntax': 'markdown', 'ext': 'md'}]
+let g:vimwiki_list = [{'path': '~/docs/vimwiki', 'syntax': 'markdown', 'ext': '.md'}]
+let g:vimwiki_listsyms = ' x'
+let g:vimwiki_listsyms_rejected = '~'
 
 function! s:CreateDiaryTemplate()
   let l:timestamp = strptime("%Y-%m-%d", expand('%:t:r'))
