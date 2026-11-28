@@ -1,0 +1,52 @@
+From 42bc9c882dfd6c14f55359e42ec1cf32fb99cc71 Mon Sep 17 00:00:00 2001
+From: Juan Alberto Regalado Galvan <00jarg@gmail.com>
+Date: Wed, 23 Sep 2026 00:38:48 -0300
+Subject: [PATCH 01/11] chore: cleanup comments
+
+---
+ config.mk | 10 ----------
+ 1 file changed, 10 deletions(-)
+
+diff --git a/config.mk b/config.mk
+index 982dc21..3e4d0d6 100644
+--- a/config.mk
++++ b/config.mk
+@@ -1,8 +1,6 @@
+ # dwm version
+ VERSION = 6.8
+ 
+-# Customize below to fit your system
+-
+ # paths
+ PREFIX = /usr/local
+ MANPREFIX = ${PREFIX}/share/man
+@@ -10,16 +8,12 @@ MANPREFIX = ${PREFIX}/share/man
+ X11INC = /usr/X11R6/include
+ X11LIB = /usr/X11R6/lib
+ 
+-# Xinerama, comment if you don't want it
+ XINERAMALIBS  = -lXinerama
+ XINERAMAFLAGS = -DXINERAMA
+ 
+ # freetype
+ FREETYPELIBS = -lfontconfig -lXft
+ FREETYPEINC = /usr/include/freetype2
+-# OpenBSD (uncomment)
+-#FREETYPEINC = ${X11INC}/freetype2
+-#MANPREFIX = ${PREFIX}/man
+ 
+ # includes and libs
+ INCS = -I${X11INC} -I${FREETYPEINC}
+@@ -31,9 +25,5 @@ CPPFLAGS = -D_DEFAULT_SOURCE -D_BSD_SOURCE -D_XOPEN_SOURCE=700L -DVERSION=\"${VE
+ CFLAGS   = -std=c99 -pedantic -Wall -Wno-deprecated-declarations -Os ${INCS} ${CPPFLAGS}
+ LDFLAGS  = ${LIBS}
+ 
+-# Solaris
+-#CFLAGS = -fast ${INCS} -DVERSION=\"${VERSION}\"
+-#LDFLAGS = ${LIBS}
+-
+ # compiler and linker
+ CC = cc
+-- 
+2.56.1
+

@@ -3,3 +3,4 @@ newsboat/.newsboat/cache.db
 systemd/.config/systemd/user/default.target.wants
 systemd/.config/systemd/user/timers.target.wants
 git/.config/git/user
+suckless/prog/suckless/patches/*/upstream/*.diff

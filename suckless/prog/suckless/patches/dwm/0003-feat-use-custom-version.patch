@@ -1,0 +1,23 @@
+From 51b9b463937b645a9e36d9c664eaddcea6e27678 Mon Sep 17 00:00:00 2001
+From: Juan Alberto Regalado Galvan <00jarg@gmail.com>
+Date: Wed, 23 Sep 2026 00:39:37 -0300
+Subject: [PATCH 03/11] feat: use custom version
+
+---
+ config.mk | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/config.mk b/config.mk
+index 1e6d0b0..3eda546 100644
+--- a/config.mk
++++ b/config.mk
+@@ -1,5 +1,5 @@
+ # dwm version
+-VERSION = 6.8
++VERSION = 6.8+mate-amargo
+ 
+ # paths
+ PREFIX = /usr
+-- 
+2.56.1
+
