@@ -92,6 +92,26 @@ let g:netrw_liststyle=3  " tree view
 let g:netrw_winsize = 0  " set default window size to be always equal
 let g:netrw_preview = 1  " open splits to the right
 
+" VimWiki Settings
+let g:vimwiki_list = [{'path': '~/docs/vimwiki', 'syntax': 'markdown', 'ext': '.md'}]
+let g:vimwiki_listsyms = ' x'
+let g:vimwiki_listsyms_rejected = '~'
+
+function! s:CreateDiaryTemplate()
+  let l:timestamp = strptime("%Y-%m-%d", expand('%:t:r'))
+  let l:date_str = strftime("%Y-%m-%d %A %d of %B", l:timestamp)
+
+  call append(0, [
+        \ "# " . l:date_str,
+        \ "",
+  \ ])
+endfunction
+
+augroup VimwikiDiaryAutoTemplate
+  autocmd!
+  autocmd BufNewFile ~/docs/vimwiki/diary/????-??-??.md call s:CreateDiaryTemplate()
+augroup END
+
 " vim-plug plugin manager
 call plug#begin('~/.vim/plugged')
 
@@ -190,26 +210,6 @@ command TrailingRemove %s/\s\+$//e
 command AccentsConvert %s/\\'a/á/g | %s/\\'e/é/g | %s/\\'i/í/g | %s/\\'o/ó/g | %s/\\'u/ú/g
 " sudo write trick + reload the file to avoid 'file changed' message
 cnoremap w!! execute 'silent! write !sudo tee % >/dev/null' <bar> edit!
-
-" VimWiki Settings
-let g:vimwiki_list = [{'path': '~/docs/vimwiki', 'syntax': 'markdown', 'ext': '.md'}]
-let g:vimwiki_listsyms = ' x'
-let g:vimwiki_listsyms_rejected = '~'
-
-function! s:CreateDiaryTemplate()
-  let l:timestamp = strptime("%Y-%m-%d", expand('%:t:r'))
-  let l:date_str = strftime("%Y-%m-%d %A %d of %B", l:timestamp)
-
-  call append(0, [
-        \ "# " . l:date_str,
-        \ "",
-  \ ])
-endfunction
-
-augroup VimwikiDiaryAutoTemplate
-  autocmd!
-  autocmd BufNewFile ~/docs/vimwiki/diary/????-??-??.md call s:CreateDiaryTemplate()
-augroup END
 
 " --- BEGIN QuickUI settings ---
 let g:quickui_color_scheme = 'gruvbox'
