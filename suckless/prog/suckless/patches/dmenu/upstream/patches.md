@@ -1,0 +1,71 @@
+# dmenu patches
+
+<https://tools.suckless.org/dmenu/patches/>
+
+- [ ] allow color font
+- [ ] alpha
+- [ ] bar height
+- [ ] bidi
+- [ ] border
+- [x] case insensitive
+- [ ] center
+- [ ] colored caret
+- [ ] date
+- [ ] desktoponly
+- [ ] dmenupadding
+- [ ] dracula
+- [ ] dynamicoptions
+- [ ] emoji highlight
+- [ ] floatingbar
+- [x] fuzzyhighlight
+- [x] fuzzymatch
+- [ ] grid
+- [ ] gridnav
+- [ ] gruvbox
+- [ ] highlight
+- [ ] highpriority
+- [ ] incremental
+- [ ] initialtext
+- [ ] inline prompt
+- [ ] instant
+- [ ] json
+- [ ] line height
+- [ ] lines below prompt
+- [ ] listfullwidth
+- [ ] managed
+- [ ] morecolor
+- [ ] mouse support
+- [ ] multi selection
+- [ ] navhistory
+- [ ] no default select
+- [ ] no input
+- [ ] no sort
+- [ ] noescape
+- [ ] non blocking stdin
+- [ ] numbers
+- [ ] password
+- [ ] pipeout
+- [ ] png images
+- [ ] prefix completion
+- [ ] preselect
+- [ ] printindex
+- [ ] printinputtext
+- [ ] qalc
+- [ ] reject no match
+- [ ] restrict return
+- [ ] scroll
+- [ ] separator
+- [ ] solarized
+- [ ] sort by popularity
+- [ ] symbols
+- [ ] tidy
+- [ ] tmenu
+- [ ] topbar
+- [ ] tsv
+- [ ] tsv alt
+- [ ] typo
+- [ ] vertfull
+- [ ] vi mode
+- [ ] xresources
+- [ ] xtheme
+- [ ] xyw

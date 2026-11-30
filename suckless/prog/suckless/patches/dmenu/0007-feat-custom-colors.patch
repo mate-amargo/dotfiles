@@ -1,0 +1,27 @@
+From 897af52e82062ca645e4a9d1516cdfc5ebb6c7fb Mon Sep 17 00:00:00 2001
+From: Juan Alberto Regalado Galvan <00jarg@gmail.com>
+Date: Mon, 30 Nov 2026 18:59:10 -0300
+Subject: [PATCH 7/8] feat: custom colors
+
+---
+ config.def.h | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/config.def.h b/config.def.h
+index abbae45..1a90936 100644
+--- a/config.def.h
++++ b/config.def.h
+@@ -11,8 +11,8 @@ static const char *prompt      = NULL;      /* -p  option; prompt to the left of
+ static const char *colors[SchemeLast][2] = {
+ 	/*     fg         bg       */
+ 	[SchemeNorm] = { "#bbbbbb", "#222222" },
+-	[SchemeSel] = { "#eeeeee", "#005577" },
+-	[SchemeSelHighlight] = { "#ffc978", "#005577" },
++	[SchemeSel] = { "#eeeeee", "#ff942e" },
++	[SchemeSelHighlight] = { "#ff4000", "#ff942e" },
+ 	[SchemeNormHighlight] = { "#ffc978", "#222222" },
+ 	[SchemeOut] = { "#000000", "#00ffff" },
+ };
+-- 
+2.56.1
+

@@ -1,0 +1,26 @@
+From 18559bcf5ad1fffe3f08010c957f6be72df6adae Mon Sep 17 00:00:00 2001
+From: Juan Alberto Regalado Galvan <00jarg@gmail.com>
+Date: Mon, 30 Nov 2026 16:20:46 -0300
+Subject: [PATCH 3/8] chore: cleanup commented stuff
+
+---
+ config.mk | 3 ---
+ 1 file changed, 3 deletions(-)
+
+diff --git a/config.mk b/config.mk
+index edf6bb2..1349fee 100644
+--- a/config.mk
++++ b/config.mk
+@@ -15,9 +15,6 @@ XINERAMAFLAGS = -DXINERAMA
+ # freetype
+ FREETYPELIBS = -lfontconfig -lXft
+ FREETYPEINC = /usr/include/freetype2
+-# OpenBSD (uncomment)
+-#FREETYPEINC = $(X11INC)/freetype2
+-#MANPREFIX = ${PREFIX}/man
+ 
+ # includes and libs
+ INCS = -I$(X11INC) -I$(FREETYPEINC)
+-- 
+2.56.1
+

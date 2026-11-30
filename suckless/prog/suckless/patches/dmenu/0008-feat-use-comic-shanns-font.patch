@@ -1,0 +1,25 @@
+From 60609e75e2836260ee98c61f9decc051baf4f94e Mon Sep 17 00:00:00 2001
+From: Juan Alberto Regalado Galvan <00jarg@gmail.com>
+Date: Mon, 30 Nov 2026 19:04:43 -0300
+Subject: [PATCH 8/8] feat: use comic shanns font
+
+---
+ config.def.h | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/config.def.h b/config.def.h
+index 1a90936..0c90e07 100644
+--- a/config.def.h
++++ b/config.def.h
+@@ -5,7 +5,7 @@ static int topbar = 1;                      /* -b  option; if 0, dmenu appears a
+ static int fuzzy  = 1;                      /* -F  option; if 0, dmenu doesn't use fuzzy matching */
+ /* -fn option overrides fonts[0]; default X11 font or font set */
+ static const char *fonts[] = {
+-	"monospace:size=10"
++	"ComicShannsMono Nerd Font-12"
+ };
+ static const char *prompt      = NULL;      /* -p  option; prompt to the left of input field */
+ static const char *colors[SchemeLast][2] = {
+-- 
+2.56.1
+

@@ -1,0 +1,23 @@
+From 6a946bdaf1012f9f9340f7d298213c2fdb717c68 Mon Sep 17 00:00:00 2001
+From: Juan Alberto Regalado Galvan <00jarg@gmail.com>
+Date: Mon, 30 Nov 2026 16:19:48 -0300
+Subject: [PATCH 1/8] chore: use custom version
+
+---
+ config.mk | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/config.mk b/config.mk
+index dcc5bb3..ddf1039 100644
+--- a/config.mk
++++ b/config.mk
+@@ -1,5 +1,5 @@
+ # dmenu version
+-VERSION = 5.4
++VERSION = 5.4+mate-amargo
+ 
+ # paths
+ PREFIX = /usr/local
+-- 
+2.56.1
+
