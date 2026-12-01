@@ -1,0 +1,25 @@
+From 44a1d4a5310dca63a1644265d61a6546acf5dd8a Mon Sep 17 00:00:00 2001
+From: Juan Alberto Regalado Galvan <00jarg@gmail.com>
+Date: Mon, 30 Nov 2026 20:21:27 -0300
+Subject: [PATCH 02/11] feat: install to /usr
+
+---
+ config.mk | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/config.mk b/config.mk
+index 7b2aa20..2e5ff77 100644
+--- a/config.mk
++++ b/config.mk
+@@ -2,7 +2,7 @@
+ VERSION = 0.9.3+mate-amargo
+ 
+ # paths
+-PREFIX = /usr/local
++PREFIX = /usr
+ MANPREFIX = $(PREFIX)/share/man
+ 
+ X11INC = /usr/X11R6/include
+-- 
+2.56.1
+

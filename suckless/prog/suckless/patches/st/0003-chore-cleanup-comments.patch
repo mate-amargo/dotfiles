@@ -1,0 +1,30 @@
+From 78a15f98819ff97af51762348356f79c114badc8 Mon Sep 17 00:00:00 2001
+From: Juan Alberto Regalado Galvan <00jarg@gmail.com>
+Date: Mon, 30 Nov 2026 20:21:36 -0300
+Subject: [PATCH 03/11] chore: cleanup comments
+
+---
+ config.mk | 10 ----------
+ 1 file changed, 10 deletions(-)
+
+diff --git a/config.mk b/config.mk
+index 2e5ff77..0a90804 100644
+--- a/config.mk
++++ b/config.mk
+@@ -22,13 +22,3 @@ LIBS = -L$(X11LIB) -lm -lrt -lX11 -lutil -lXft \
+ STCPPFLAGS = -DVERSION=\"$(VERSION)\" -D_XOPEN_SOURCE=600
+ STCFLAGS = $(INCS) $(STCPPFLAGS) $(CPPFLAGS) $(CFLAGS)
+ STLDFLAGS = $(LIBS) $(LDFLAGS)
+-
+-# OpenBSD:
+-#CPPFLAGS = -DVERSION=\"$(VERSION)\" -D_XOPEN_SOURCE=600 -D_BSD_SOURCE
+-#LIBS = -L$(X11LIB) -lm -lX11 -lutil -lXft \
+-#       `$(PKG_CONFIG) --libs fontconfig` \
+-#       `$(PKG_CONFIG) --libs freetype2`
+-#MANPREFIX = ${PREFIX}/man
+-
+-# compiler and linker
+-# CC = c99
+-- 
+2.56.1
+

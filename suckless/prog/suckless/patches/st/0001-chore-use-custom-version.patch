@@ -1,0 +1,25 @@
+From 4d0124f16e215300f8013956210df79a04de46ff Mon Sep 17 00:00:00 2001
+From: Juan Alberto Regalado Galvan <00jarg@gmail.com>
+Date: Mon, 30 Nov 2026 20:21:15 -0300
+Subject: [PATCH 01/11] chore: use custom version
+
+---
+ config.mk | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
+
+diff --git a/config.mk b/config.mk
+index 2fc854e..7b2aa20 100644
+--- a/config.mk
++++ b/config.mk
+@@ -1,7 +1,5 @@
+ # st version
+-VERSION = 0.9.3
+-
+-# Customize below to fit your system
++VERSION = 0.9.3+mate-amargo
+ 
+ # paths
+ PREFIX = /usr/local
+-- 
+2.56.1
+

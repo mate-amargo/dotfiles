@@ -1,0 +1,104 @@
+# st patches
+
+<https://st.suckless.org/patches/>
+
+- [ ] alpha
+- [x] alpha focus highlight
+- [ ] anygeometry
+- [x] anysize - don't apply the extra expected-anysize
+- [ ] autocomplete
+- [ ] background image
+- [x] blinking cursor
+- [ ] bold is not bright
+- [ ] borderpx option
+- [ ] boxdraw
+- [ ] boxdraw legacycomputing
+- [ ] changealpha
+- [ ] charoffsets
+- [ ] clickurl
+- [ ] clickurl nocontrol
+- [ ] clipboard
+- [ ] colors at launch
+- [ ] colorschemes
+- [ ] columnredraw
+- [x] copyurl
+- [ ] csi 22 23
+- [ ] customcursor
+- [ ] cyberpunk neon
+- [ ] cyclefonts
+- [ ] darkpastel
+- [ ] defaultfontsize
+- [x] delkey
+- [ ] desktopentry
+- [ ] disable bold italic fonts
+- [ ] dracula
+- [ ] drag n drop
+- [x] dynamic cursor color
+- [ ] externalpipe
+- [ ] externalpipe signal
+- [ ] fix ime
+- [ ] fix keyboard input
+- [ ] font2
+- [ ] fontmetrics
+- [ ] fullscreen
+- [ ] glyph wide support
+- [ ] gradient
+- [ ] gruber darker
+- [ ] gruvbox
+- [ ] gruvbox material
+- [ ] habamax
+- [ ] hidecursor
+- [ ] invert
+- [ ] iso14755
+- [ ] junescheme
+- [ ] keyboard select
+- [ ] kitty graphics protocol
+- [ ] lesscases
+- [ ] ligatures
+- [ ] line snap delimiter
+- [ ] minimum contrast
+- [ ] moonfly
+- [ ] nano shortcuts support
+- [ ] netwmicon
+- [ ] newterm
+- [ ] nobadweight
+- [ ] nordtheme
+- [ ] nowide
+- [ ] onedark
+- [x] open copied url
+- [ ] open selected text
+- [ ] openbsd
+- [ ] option
+- [ ] optionscheme
+- [ ] palettes
+- [ ] paste controls
+- [ ] preedit
+- [ ] relativeborder
+- [ ] right click to plumb
+- [ ] scrollback
+- [ ] scrollback reflow standalone
+- [ ] selectionbg alpha
+- [ ] selectioncolors
+- [ ] solarized
+- [ ] spoiler
+- [ ] sunset
+- [ ] swapmouse
+- [ ] sync
+- [ ] themed cursor
+- [ ] title parsing fix
+- [ ] undercurl
+- [ ] unfocused cursor
+- [ ] universcroll
+- [ ] vertcenter
+- [ ] vim browse
+- [ ] visualbell
+- [ ] visualbell2
+- [ ] visualbell3
+- [ ] w3m
+- [ ] windows xp colorscheme
+- [ ] workingdir
+- [ ] xclearwin
+- [ ] xrandrfontsize
+- [ ] xresources
+- [ ] xresources with reload signal
+- [ ] xtheme
