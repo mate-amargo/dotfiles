@@ -1,7 +1,7 @@
-From 16da4cb40c42b05f77e40a4a65cde0f445aae00a Mon Sep 17 00:00:00 2001
+From c42d4a2a3b942c823f4255f8836e0538b9cb3759 Mon Sep 17 00:00:00 2001
 From: Juan Alberto Regalado Galvan <00jarg@gmail.com>
 Date: Wed, 23 Sep 2026 20:44:54 -0300
-Subject: [PATCH 07/11] feat: apply dwm-alpha-20250918-74edc27 patch
+Subject: [PATCH 07/14] feat: apply dwm-alpha-20250918-74edc27 patch
 
 ---
  config.mk |  2 +-

@@ -1,7 +1,7 @@
-From 24d07c50b99cb21676ec333b7f9a0f3a49c0d965 Mon Sep 17 00:00:00 2001
+From 30089853181d330d3c3bb8b7c59d7733971211db Mon Sep 17 00:00:00 2001
 From: Juan Alberto Regalado Galvan <00jarg@gmail.com>
 Date: Fri, 2 Oct 2026 00:30:06 -0300
-Subject: [PATCH 11/11] feat: apply dwm-swallow-20201211-61bb8b2 patch
+Subject: [PATCH 11/14] feat: apply dwm-swallow-20201211-61bb8b2 patch
 
 ---
  config.def.h |   9 +-

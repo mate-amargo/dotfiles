@@ -1,7 +1,7 @@
-From c769ab8009e566b73b36084ff13665e6f247a72c Mon Sep 17 00:00:00 2001
+From d8ce146e692643830dd5591a17b2f3591a1d0fbc Mon Sep 17 00:00:00 2001
 From: Juan Alberto Regalado Galvan <00jarg@gmail.com>
 Date: Thu, 1 Oct 2026 23:52:00 -0300
-Subject: [PATCH 09/11] feat: apply dwm-alternativetags-20210829-ed3ab6b4 patch
+Subject: [PATCH 09/14] feat: apply dwm-alternativetags-20210829-ed3ab6b4 patch
 
 ---
  config.def.h | 15 ++++++++++++++-

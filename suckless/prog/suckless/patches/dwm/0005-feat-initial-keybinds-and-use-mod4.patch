@@ -1,7 +1,7 @@
-From 1f2698c10abaec5d35736a5c5b38240eec9cf3ab Mon Sep 17 00:00:00 2001
+From 124e20ed545d7fabfa90ca1fee009647dfc87d2c Mon Sep 17 00:00:00 2001
 From: Juan Alberto Regalado Galvan <00jarg@gmail.com>
 Date: Wed, 23 Sep 2026 13:32:38 -0300
-Subject: [PATCH 05/11] feat: initial keybinds and use mod4
+Subject: [PATCH 05/14] feat: initial keybinds and use mod4
 
 ---
  config.def.h | 12 ++++++------

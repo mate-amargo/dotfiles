@@ -1,0 +1,66 @@
+From 42bc2dea1d915feb7b6a167d07f3c20c57a1cfec Mon Sep 17 00:00:00 2001
+From: Juan Alberto Regalado Galvan <00jarg@gmail.com>
+Date: Wed, 2 Dec 2026 15:22:11 -0300
+Subject: [PATCH 13/14] feat: don't show hidden windows on monocle layout
+
+When using transparent terminals with a compositor, without these
+changes you would see all terminals on top of each other, which is rather
+messy.
+---
+ dwm.c | 14 ++++++++++++--
+ 1 file changed, 12 insertions(+), 2 deletions(-)
+
+diff --git a/dwm.c b/dwm.c
+index e3fa83f..ddd3b97 100644
+--- a/dwm.c
++++ b/dwm.c
+@@ -218,6 +218,7 @@ static void setlayout(const Arg *arg);
+ static void setmfact(const Arg *arg);
+ static void setup(void);
+ static void seturgent(Client *c, int urg);
++static int monocle_shows(Client *c);
+ static void showhide(Client *c);
+ static void spawn(const Arg *arg);
+ static void tag(const Arg *arg);
+@@ -963,6 +964,8 @@ focusstack(const Arg *arg)
+ 	}
+ 	if (c) {
+ 		focus(c);
++		if (selmon->lt[selmon->sellt]->arrange == monocle)
++			arrange(selmon);
+ 		restack(selmon);
+ 	}
+ }
+@@ -1252,7 +1255,8 @@ monocle(Monitor *m)
+ 	if (n > 0) /* override layout symbol */
+ 		snprintf(m->ltsymbol, sizeof m->ltsymbol, "[%d]", n);
+ 	for (c = nexttiled(m->clients); c; c = nexttiled(c->next))
+-		resize(c, m->wx, m->wy, m->ww - 2 * c->bw, m->wh - 2 * c->bw, 0);
++		if (monocle_shows(c))
++			resize(c, m->wx, m->wy, m->ww - 2 * c->bw, m->wh - 2 * c->bw, 0);
+ }
+ 
+ void
+@@ -1749,12 +1753,18 @@ seturgent(Client *c, int urg)
+ 	XFree(wmh);
+ }
+ 
++int
++monocle_shows(Client *c)
++{
++	return (c->mon->lt[c->mon->sellt]->arrange != monocle || c->isfloating || c == c->mon->sel);
++}
++
+ void
+ showhide(Client *c)
+ {
+ 	if (!c)
+ 		return;
+-	if (ISVISIBLE(c)) {
++	if (ISVISIBLE(c) && monocle_shows(c)) {
+ 		/* show clients top down */
+ 		XMoveWindow(dpy, c->win, c->x, c->y);
+ 		if ((!c->mon->lt[c->mon->sellt]->arrange || c->isfloating) && !c->isfullscreen)
+-- 
+2.56.1
+

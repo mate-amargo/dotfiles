@@ -1,7 +1,7 @@
-From ea820630861d67272a88090865ec80f1ef1dd0cc Mon Sep 17 00:00:00 2001
+From 4256a5d9d006cf49723b7ef702785d90403ed1bf Mon Sep 17 00:00:00 2001
 From: Juan Alberto Regalado Galvan <00jarg@gmail.com>
 Date: Wed, 23 Sep 2026 20:32:13 -0300
-Subject: [PATCH 06/11] feat: apply dwm-actualfullscreen-6.8 patch
+Subject: [PATCH 06/14] feat: apply dwm-actualfullscreen-6.8 patch
 
 ---
  config.def.h |  7 ++++---

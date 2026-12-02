@@ -213,7 +213,7 @@
 - [ ] nrowgrid
 - [ ] onlyquitonempty
 - [ ] pango
-- [ ] pertag
+- [x] pertag
 - [ ] preserveonrestart
 - [ ] preventfocusshift
 - [ ] preview all win
