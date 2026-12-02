@@ -76,7 +76,7 @@
 - [ ] relativeborder
 - [ ] right click to plumb
 - [ ] scrollback
-- [ ] scrollback reflow standalone
+- [x] scrollback reflow standalone
 - [ ] selectionbg alpha
 - [ ] selectioncolors
 - [ ] solarized

@@ -1,7 +1,7 @@
 From 297a45a3c3ec9f7110345abd787d58d8a6a9f6be Mon Sep 17 00:00:00 2001
 From: Juan Alberto Regalado Galvan <00jarg@gmail.com>
 Date: Mon, 30 Nov 2026 20:28:33 -0300
-Subject: [PATCH 04/11] feat: use comic shanns font
+Subject: [PATCH 04/12] feat: use comic shanns font
 
 ---
  config.def.h | 2 +-

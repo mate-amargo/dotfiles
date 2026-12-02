@@ -1,7 +1,7 @@
 From 78a15f98819ff97af51762348356f79c114badc8 Mon Sep 17 00:00:00 2001
 From: Juan Alberto Regalado Galvan <00jarg@gmail.com>
 Date: Mon, 30 Nov 2026 20:21:36 -0300
-Subject: [PATCH 03/11] chore: cleanup comments
+Subject: [PATCH 03/12] chore: cleanup comments
 
 ---
  config.mk | 10 ----------

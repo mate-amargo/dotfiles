@@ -1,7 +1,7 @@
 From 4e64b93e843bd96c31639d42d11e1705ca88f999 Mon Sep 17 00:00:00 2001
 From: Juan Alberto Regalado Galvan <00jarg@gmail.com>
 Date: Mon, 30 Nov 2026 22:33:10 -0300
-Subject: [PATCH 07/11] feat: apply st-blinking_cursor-20230819-3a6d6d7 patch
+Subject: [PATCH 07/12] feat: apply st-blinking_cursor-20230819-3a6d6d7 patch
 
 ---
  config.def.h | 19 +++++++++++++------

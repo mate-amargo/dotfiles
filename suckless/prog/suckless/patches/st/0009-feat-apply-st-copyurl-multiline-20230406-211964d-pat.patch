@@ -1,7 +1,7 @@
 From aa97e157318c0e3e9f64d0d8a417dc71436c91d2 Mon Sep 17 00:00:00 2001
 From: Juan Alberto Regalado Galvan <00jarg@gmail.com>
 Date: Mon, 30 Nov 2026 23:07:20 -0300
-Subject: [PATCH 09/11] feat: apply st-copyurl-multiline-20230406-211964d patch
+Subject: [PATCH 09/12] feat: apply st-copyurl-multiline-20230406-211964d patch
 
 ---
  config.def.h |   2 +

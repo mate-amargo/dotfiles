@@ -1,7 +1,7 @@
 From cd35b66c3d77a2dc5b9c850b1b0465a47585ee90 Mon Sep 17 00:00:00 2001
 From: Juan Alberto Regalado Galvan <00jarg@gmail.com>
 Date: Mon, 30 Nov 2026 23:11:29 -0300
-Subject: [PATCH 10/11] feat: apply st-openclipboard-20220217-0.8.5 patch
+Subject: [PATCH 10/12] feat: apply st-openclipboard-20220217-0.8.5 patch
 
 ---
  config.def.h |  1 +

@@ -1,7 +1,7 @@
 From 4d0124f16e215300f8013956210df79a04de46ff Mon Sep 17 00:00:00 2001
 From: Juan Alberto Regalado Galvan <00jarg@gmail.com>
 Date: Mon, 30 Nov 2026 20:21:15 -0300
-Subject: [PATCH 01/11] chore: use custom version
+Subject: [PATCH 01/12] chore: use custom version
 
 ---
  config.mk | 4 +---

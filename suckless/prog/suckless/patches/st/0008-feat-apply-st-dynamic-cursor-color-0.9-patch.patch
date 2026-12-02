@@ -1,7 +1,7 @@
 From be812178cdce9381f0320f24dbeabc3ba849387e Mon Sep 17 00:00:00 2001
 From: Juan Alberto Regalado Galvan <00jarg@gmail.com>
 Date: Mon, 30 Nov 2026 22:52:29 -0300
-Subject: [PATCH 08/11] feat: apply st-dynamic-cursor-color-0.9 patch
+Subject: [PATCH 08/12] feat: apply st-dynamic-cursor-color-0.9 patch
 
 ---
  x.c | 17 ++++++++++++++---

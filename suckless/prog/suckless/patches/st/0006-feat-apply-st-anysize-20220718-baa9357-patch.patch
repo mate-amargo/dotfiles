@@ -1,7 +1,7 @@
 From cc7f0f527be441a533640cd8ef12773fd1230e19 Mon Sep 17 00:00:00 2001
 From: Juan Alberto Regalado Galvan <00jarg@gmail.com>
 Date: Mon, 30 Nov 2026 21:40:17 -0300
-Subject: [PATCH 06/11] feat: apply st-anysize-20220718-baa9357 patch
+Subject: [PATCH 06/12] feat: apply st-anysize-20220718-baa9357 patch
 
 ---
  x.c | 56 ++++++++++++++++++++++++++++++--------------------------
