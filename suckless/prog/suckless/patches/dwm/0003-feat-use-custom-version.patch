@@ -1,7 +1,7 @@
-From 16bb0a931079deef2d4b00a4b70001a4653e8e0f Mon Sep 17 00:00:00 2001
+From d655c06cdea4690d8fb9a2bf31fbd60a69b55dc9 Mon Sep 17 00:00:00 2001
 From: Juan Alberto Regalado Galvan <00jarg@gmail.com>
 Date: Wed, 23 Sep 2026 00:39:37 -0300
-Subject: [PATCH 03/14] feat: use custom version
+Subject: [PATCH 03/20] feat: use custom version
 
 ---
  config.mk | 2 +-

@@ -262,7 +262,7 @@
 - [ ] singlegap
 - [ ] singularborders
 - [ ] sizehints
-- [ ] smartborders
+- [x] smartborders
 - [ ] solarized
 - [ ] spawn cwd
 - [ ] spawn window cwd
@@ -274,7 +274,7 @@
 - [ ] stackmfact
 - [ ] stairs
 - [ ] staticstatus
-- [ ] status2d
+- [x] status2d
 - [ ] statusallmons
 - [ ] statusbarfont
 - [ ] statusbutton
@@ -313,7 +313,7 @@
 - [ ] tiledmove
 - [ ] tilegap
 - [ ] tilewide
-- [ ] titlecolor
+- [x] titlecolor
 - [ ] toggleallmons
 - [ ] togglebar
 - [ ] togglebartag

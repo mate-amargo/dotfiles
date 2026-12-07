@@ -1,0 +1,69 @@
+From 16620700b66545281596cfff85064a2d1f08cbce Mon Sep 17 00:00:00 2001
+From: Juan Alberto Regalado Galvan <00jarg@gmail.com>
+Date: Mon, 7 Dec 2026 13:01:38 -0300
+Subject: [PATCH 19/20] feat: keybindings
+
+Adds zathura, screenshot and media keys
+---
+ config.def.h | 20 +++++++++++++++++++-
+ 1 file changed, 19 insertions(+), 1 deletion(-)
+
+diff --git a/config.def.h b/config.def.h
+index 83d3af3..2ce78ff 100644
+--- a/config.def.h
++++ b/config.def.h
+@@ -1,4 +1,5 @@
+ /* See LICENSE file for copyright and license details. */
++#include <X11/XF86keysym.h>
+ 
+ /* appearance */
+ 
+@@ -86,11 +87,13 @@ static char dmenumon[2] = "0"; /* component of dmenucmd, manipulated in spawn()
+ static const char *dmenucmd[] = { "dmenu_run", "-m", dmenumon, "-fn", MAINFONT, NULL };
+ static const char *termcmd[]  = { "st", NULL };
+ static const char *passmenucmd[] = { "passmenu", "--type", NULL };
++static const char *pdfviewer[]  = { "zathura", NULL };
+ 
+ static const Key keys[] = {
+ 	/* modifier                     key        function        argument */
+ 	{ MODKEY,                       XK_r,      spawn,          {.v = dmenucmd } },
+ 	{ MODKEY,                       XK_p,      spawn,          {.v = passmenucmd } },
++	{ MODKEY,                       XK_o,      spawn,          {.v = pdfviewer } },
+ 	{ MODKEY,                       XK_Return, spawn,          {.v = termcmd } },
+ 	{ MODKEY,                       XK_b,      togglebar,      {0} },
+ 	{ MODKEY,                       XK_j,      focusstack,     {.i = +1 } },
+@@ -101,7 +104,7 @@ static const Key keys[] = {
+ 	{ MODKEY,                       XK_l,      setmfact,       {.f = +0.05} },
+ 	{ MODKEY|ShiftMask,             XK_Return, zoom,           {0} },
+ 	{ MODKEY,                       XK_Tab,    view,           {0} },
+-	{ MODKEY,                       XK_q,      killclient,     {0} },
++	{ MODKEY|ShiftMask,             XK_q,      killclient,     {0} },
+ 	{ MODKEY,                       XK_t,      setlayout,      {.v = &layouts[0]} },
+ 	{ MODKEY,                       XK_f,      setlayout,      {.v = &layouts[1]} },
+ 	{ MODKEY,                       XK_m,      setlayout,      {.v = &layouts[2]} },
+@@ -124,7 +127,22 @@ static const Key keys[] = {
+ 	TAGKEYS(                        XK_7,                      6)
+ 	TAGKEYS(                        XK_8,                      7)
+ 	TAGKEYS(                        XK_9,                      8)
++	/* Screenshots */
++  { 0,                            XK_Print,  spawn,          SHCMD("scrot -u ~/images/screenshots/'%Y-%m-%d-%s_$wx$h.png' && notify-send -u low 'Screenshot of the focused window saved'") },
++  { ShiftMask,                    XK_Print,  spawn,          SHCMD("scrot -s '%Y-%m-%d-%s_$wx$h.png' -e 'mv $f ~/images/screenshots' && notify-send -u low 'Screenshot of the selected area saved'") },
++  { MODKEY,                       XK_Print,  spawn,          SHCMD("scrot ~/images/screenshots/'%Y-%m-%d-%s_$wx$h.png' && notify-send -u low 'Screenshot of the full screen saved'") },
+ 	{ MODKEY|ShiftMask,             XK_e,      quit,           {0} },
++	/* Media keys */
++	{ 0,                XF86XK_AudioPlay,         spawn,  SHCMD("playerctl play-pause") },
++	{ 0,                XF86XK_AudioStop,         spawn,  SHCMD("playerctl stop") },
++	{ 0,                XF86XK_AudioPrev,         spawn,  SHCMD("playerctl previous") },
++	{ 0,                XF86XK_AudioNext,         spawn,  SHCMD("playerctl next") },
++	{ 0,                XF86XK_AudioMute,         spawn,  SHCMD("pulsemixer --toggle-mute") },
++	{ 0,                XF86XK_AudioLowerVolume,  spawn,  SHCMD("pulsemixer --change-volume -5") },
++	{ 0,                XF86XK_AudioRaiseVolume,  spawn,  SHCMD("pulsemixer --change-volume +5") },
++	{ 0,                XF86XK_MonBrightnessUp,   spawn,  SHCMD("backlight +100")},
++	{ 0,                XF86XK_MonBrightnessDown, spawn,  SHCMD("backlight -100")},
++
+ };
+ 
+ /* button definitions */
+-- 
+2.56.1
+

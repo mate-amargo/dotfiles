@@ -1,17 +1,17 @@
-From dcb796edf8c3d4757df9995ec9b6d211b3ffe8f3 Mon Sep 17 00:00:00 2001
+From d927e078716e77a9632b009a915dc008a57f8c5a Mon Sep 17 00:00:00 2001
 From: Juan Alberto Regalado Galvan <00jarg@gmail.com>
 Date: Fri, 2 Oct 2026 00:01:29 -0300
-Subject: [PATCH 10/14] feat: apply dwm-hide_vacant_tags-6.4 patch
+Subject: [PATCH 12/20] feat: apply dwm-hide_vacant_tags-6.4 patch
 
 ---
  dwm.c | 19 ++++++++++++-------
  1 file changed, 12 insertions(+), 7 deletions(-)
 
 diff --git a/dwm.c b/dwm.c
-index d241f39..8f37f8b 100644
+index 4ae8adf..1e8c39d 100644
 --- a/dwm.c
 +++ b/dwm.c
-@@ -451,9 +451,15 @@ buttonpress(XEvent *e)
+@@ -484,9 +484,15 @@ buttonpress(XEvent *e)
  	}
  	if (ev->window == selmon->barwin) {
  		i = x = 0;
@@ -29,9 +29,9 @@ index d241f39..8f37f8b 100644
  		if (i < LENGTH(tags)) {
  			click = ClkTagBar;
  			arg.ui = 1 << i;
-@@ -736,20 +742,19 @@ drawbar(Monitor *m)
- 	}
+@@ -834,20 +840,19 @@ drawbar(Monitor *m)
  
+ 	resizebarwin(m);
  	for (c = m->clients; c; c = c->next) {
 -		occ |= c->tags;
 +		occ |= c->tags == TAGMASK ? 0 : c->tags;

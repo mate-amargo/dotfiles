@@ -1,17 +1,17 @@
-From 5af13d69576125a2d8ab70f041e8ce29009350ba Mon Sep 17 00:00:00 2001
+From aa2b19cc2676e40f917d0f139cc58d2260409ba3 Mon Sep 17 00:00:00 2001
 From: Juan Alberto Regalado Galvan <00jarg@gmail.com>
 Date: Thu, 1 Oct 2026 19:07:39 -0300
-Subject: [PATCH 08/14] feat: apply dwm-zoomswap-6.2 patch
+Subject: [PATCH 10/20] feat: apply dwm-zoomswap-6.2 patch
 
 ---
  dwm.c | 53 ++++++++++++++++++++++++++++++++++++++++-------------
  1 file changed, 40 insertions(+), 13 deletions(-)
 
 diff --git a/dwm.c b/dwm.c
-index b8722e7..f23eec1 100644
+index c5119c6..13cac26 100644
 --- a/dwm.c
 +++ b/dwm.c
-@@ -167,6 +167,7 @@ static void drawbar(Monitor *m);
+@@ -188,6 +188,7 @@ static void drawbar(Monitor *m);
  static void drawbars(void);
  static void enternotify(XEvent *e);
  static void expose(XEvent *e);
@@ -19,7 +19,7 @@ index b8722e7..f23eec1 100644
  static void focus(Client *c);
  static void focusin(XEvent *e);
  static void focusmon(const Arg *arg);
-@@ -187,7 +188,6 @@ static void monocle(Monitor *m);
+@@ -209,7 +210,6 @@ static void monocle(Monitor *m);
  static void motionnotify(XEvent *e);
  static void movemouse(const Arg *arg);
  static Client *nexttiled(Client *c);
@@ -27,16 +27,16 @@ index b8722e7..f23eec1 100644
  static void propertynotify(XEvent *e);
  static void quit(const Arg *arg);
  static Monitor *recttomon(int x, int y, int w, int h);
-@@ -239,6 +239,7 @@ static void xinitvisual(void);
+@@ -269,6 +269,7 @@ static void xinitvisual(void);
  static void zoom(const Arg *arg);
  
  /* variables */
 +static Client *prevzoom = NULL;
+ static Systray *systray = NULL;
+ static int refresh_systray_icons = 0;
  static const char broken[] = "broken";
- static char stext[256];
- static int screen;
-@@ -802,6 +803,16 @@ expose(XEvent *e)
- 		drawbar(m);
+@@ -903,6 +904,16 @@ expose(XEvent *e)
+ 	}
  }
  
 +Client *
@@ -52,7 +52,7 @@ index b8722e7..f23eec1 100644
  void
  focus(Client *c)
  {
-@@ -1226,15 +1237,6 @@ nexttiled(Client *c)
+@@ -1352,15 +1363,6 @@ nexttiled(Client *c)
  	return c;
  }
  
@@ -68,7 +68,7 @@ index b8722e7..f23eec1 100644
  void
  propertynotify(XEvent *e)
  {
-@@ -2204,12 +2206,37 @@ void
+@@ -2570,12 +2572,37 @@ void
  zoom(const Arg *arg)
  {
  	Client *c = selmon->sel;

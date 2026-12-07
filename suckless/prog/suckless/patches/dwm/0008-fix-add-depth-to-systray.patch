@@ -1,0 +1,33 @@
+From b007d0d376996cf3e7887f67ff44767142504a74 Mon Sep 17 00:00:00 2001
+From: Juan Alberto Regalado Galvan <00jarg@gmail.com>
+Date: Tue, 8 Dec 2026 10:45:19 -0300
+Subject: [PATCH 08/20] fix: add depth to systray
+
+This fixes the incompatibility from the alpha patch
+---
+ dwm.c | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/dwm.c b/dwm.c
+index 7ac3d21..4f94b57 100644
+--- a/dwm.c
++++ b/dwm.c
+@@ -2318,10 +2318,14 @@ updatesystray(void)
+ 		/* init systray */
+ 		if (!(systray = (Systray *)calloc(1, sizeof(Systray))))
+ 			die("fatal: could not malloc() %u bytes\n", sizeof(Systray));
+-		systray->win = XCreateSimpleWindow(dpy, root, x, m->by, w, bh, 0, 0, scheme[SchemeSel][ColBg].pixel);
+ 		wa.event_mask        = ButtonPressMask | ExposureMask;
+ 		wa.override_redirect = True;
+ 		wa.background_pixel  = scheme[SchemeNorm][ColBg].pixel;
++		wa.border_pixel = 0;
++		wa.colormap = cmap;
++		systray->win = XCreateWindow(dpy, root, x, m->by, w, bh, 0, depth,
++				InputOutput, visual,
++				CWOverrideRedirect|CWBackPixel|CWBorderPixel|CWColormap|CWEventMask, &wa);
+ 		XSelectInput(dpy, systray->win, SubstructureNotifyMask);
+ 		XChangeProperty(dpy, systray->win, netatom[NetSystemTrayOrientation], XA_CARDINAL, 32,
+ 				PropModeReplace, (unsigned char *)&netatom[NetSystemTrayOrientationHorz], 1);
+-- 
+2.56.1
+

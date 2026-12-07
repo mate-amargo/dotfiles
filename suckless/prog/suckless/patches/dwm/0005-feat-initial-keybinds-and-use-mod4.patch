@@ -1,17 +1,17 @@
-From 124e20ed545d7fabfa90ca1fee009647dfc87d2c Mon Sep 17 00:00:00 2001
+From 60338784c3a0098b6b3da8d9efee395d73e6fde0 Mon Sep 17 00:00:00 2001
 From: Juan Alberto Regalado Galvan <00jarg@gmail.com>
 Date: Wed, 23 Sep 2026 13:32:38 -0300
-Subject: [PATCH 05/14] feat: initial keybinds and use mod4
+Subject: [PATCH 05/20] feat: initial keybinds and use mod4
 
 ---
  config.def.h | 12 ++++++------
  1 file changed, 6 insertions(+), 6 deletions(-)
 
 diff --git a/config.def.h b/config.def.h
-index dde08cd..7c24cdb 100644
+index 4640d41..69b37b8 100644
 --- a/config.def.h
 +++ b/config.def.h
-@@ -50,7 +50,7 @@ static const Layout layouts[] = {
+@@ -48,7 +48,7 @@ static const Layout layouts[] = {
  };
  
  /* key definitions */
@@ -20,7 +20,7 @@ index dde08cd..7c24cdb 100644
  #define TAGKEYS(KEY,TAG) \
  	{ MODKEY,                       KEY,      view,           {.ui = 1 << TAG} }, \
  	{ MODKEY|ControlMask,           KEY,      toggleview,     {.ui = 1 << TAG} }, \
-@@ -67,8 +67,8 @@ static const char *termcmd[]  = { "st", NULL };
+@@ -65,8 +65,8 @@ static const char *termcmd[]  = { "st", NULL };
  
  static const Key keys[] = {
  	/* modifier                     key        function        argument */
@@ -31,7 +31,7 @@ index dde08cd..7c24cdb 100644
  	{ MODKEY,                       XK_b,      togglebar,      {0} },
  	{ MODKEY,                       XK_j,      focusstack,     {.i = +1 } },
  	{ MODKEY,                       XK_k,      focusstack,     {.i = -1 } },
-@@ -76,9 +76,9 @@ static const Key keys[] = {
+@@ -74,9 +74,9 @@ static const Key keys[] = {
  	{ MODKEY,                       XK_d,      incnmaster,     {.i = -1 } },
  	{ MODKEY,                       XK_h,      setmfact,       {.f = -0.05} },
  	{ MODKEY,                       XK_l,      setmfact,       {.f = +0.05} },
@@ -43,7 +43,7 @@ index dde08cd..7c24cdb 100644
  	{ MODKEY,                       XK_t,      setlayout,      {.v = &layouts[0]} },
  	{ MODKEY,                       XK_f,      setlayout,      {.v = &layouts[1]} },
  	{ MODKEY,                       XK_m,      setlayout,      {.v = &layouts[2]} },
-@@ -99,7 +99,7 @@ static const Key keys[] = {
+@@ -97,7 +97,7 @@ static const Key keys[] = {
  	TAGKEYS(                        XK_7,                      6)
  	TAGKEYS(                        XK_8,                      7)
  	TAGKEYS(                        XK_9,                      8)
