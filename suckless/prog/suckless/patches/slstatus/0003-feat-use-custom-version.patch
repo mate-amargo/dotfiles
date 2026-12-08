@@ -1,0 +1,23 @@
+From c58e77ed9d282aa8f4dc610c704facb3d8e955de Mon Sep 17 00:00:00 2001
+From: Juan Alberto Regalado Galvan <00jarg@gmail.com>
+Date: Thu, 3 Dec 2026 22:41:04 -0300
+Subject: [PATCH 3/7] feat: use custom version
+
+---
+ config.mk | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/config.mk b/config.mk
+index 73299dc..8585626 100644
+--- a/config.mk
++++ b/config.mk
+@@ -1,5 +1,5 @@
+ # slstatus version
+-VERSION = 1.1
++VERSION = 1.1+mate-amargo
+ 
+ # customize below to fit your system
+ 
+-- 
+2.56.1
+

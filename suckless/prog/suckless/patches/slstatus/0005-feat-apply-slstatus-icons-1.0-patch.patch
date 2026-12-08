@@ -1,0 +1,126 @@
+From 48d9b120064c3fa9536d5581f170b2f2f5b700a3 Mon Sep 17 00:00:00 2001
+From: Juan Alberto Regalado Galvan <00jarg@gmail.com>
+Date: Tue, 8 Dec 2026 13:47:03 -0300
+Subject: [PATCH 5/7] feat: apply slstatus-icons-1.0 patch
+
+---
+ components/battery.c | 19 +++++++++++++++++++
+ components/volume.c  | 17 +++++++++++++++++
+ config.def.h         |  4 ++++
+ slstatus.h           |  2 ++
+ 4 files changed, 42 insertions(+)
+
+diff --git a/components/battery.c b/components/battery.c
+index f2dc393..bb0ea25 100644
+--- a/components/battery.c
++++ b/components/battery.c
+@@ -1,10 +1,29 @@
+ /* See LICENSE file for copyright and license details. */
+ #include <stdio.h>
++#include <stdlib.h>
+ #include <string.h>
+ 
+ #include "../slstatus.h"
+ #include "../util.h"
+ 
++const char *
++battery_icon(const char *bat)
++{
++	unsigned long ul_perc;
++	const char *perc, *state;
++	static const char *icons[][11] = {
++		{ "󰂎", "󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂀", "󰂁", "󰂂", "󰁹" },
++		{ "󰢟", "󰢜", "󰂆", "󰂇", "󰂈", "󰢝", "󰂉", "󰢞", "󰂊", "󰂋", "󰂅" },
++	};
++
++	if (!(perc = battery_perc(bat)) || !(state = battery_state(bat)))
++		return NULL;
++
++	ul_perc = strtoul(perc, NULL, 10);
++
++	return bprintf("%s %d", icons[state[0] == '+'][ul_perc / 10], ul_perc);
++}
++
+ #if defined(__linux__)
+ /*
+  * https://www.kernel.org/doc/html/latest/power/power_supply_class.html
+diff --git a/components/volume.c b/components/volume.c
+index 20171da..140b479 100644
+--- a/components/volume.c
++++ b/components/volume.c
+@@ -1,6 +1,7 @@
+ /* See LICENSE file for copyright and license details. */
+ #include <fcntl.h>
+ #include <stdio.h>
++#include <stdlib.h>
+ #include <string.h>
+ #include <sys/ioctl.h>
+ #include <unistd.h>
+@@ -8,6 +9,22 @@
+ #include "../slstatus.h"
+ #include "../util.h"
+ 
++const char *
++vol_icon(const char *arg)
++{
++	char *p;
++	const char *perc;
++	static const char *icons[] = { "󰕿", "󰖀", "󰕾" };
++	unsigned long ul_perc;
++
++	if (!(perc = vol_perc(arg)))
++		return NULL;
++	p = strrchr(perc, ' ');
++	ul_perc = strtoul(p ? p + 1 : perc, NULL, 10);
++
++	return bprintf("%s %d", p ? "󰝟" : icons[ul_perc / 34], ul_perc);
++}
++
+ #if defined(__OpenBSD__) | defined(__FreeBSD__)
+ 	#include <poll.h>
+ 	#include <sndio.h>
+diff --git a/config.def.h b/config.def.h
+index 7555b22..4e0a74d 100644
+--- a/config.def.h
++++ b/config.def.h
+@@ -12,6 +12,8 @@ static const char unknown_str[] = "n/a";
+ /*
+  * function            description                     argument (example)
+  *
++ * battery_icon        battery_perc with an icon       battery name (BAT0)
++ *                                                     NULL on OpenBSD/FreeBSD
+  * battery_perc        battery percentage              battery name (BAT0)
+  *                                                     NULL on OpenBSD/FreeBSD
+  * battery_remaining   battery remaining HH:MM         battery name (BAT0)
+@@ -59,6 +61,8 @@ static const char unknown_str[] = "n/a";
+  * up                  interface is running            interface name (eth0)
+  * uptime              system uptime                   NULL
+  * username            username of current user        NULL
++ * vol_icon            vol_perc with an icon           mixer file (/dev/mixer)
++ *                                                     NULL on OpenBSD/FreeBSD
+  * alsa_master_vol     ALSA Master device volume       NULL
+  * vol_perc            OSS/ALSA volume in percent      mixer file (/dev/mixer)
+  *                                                     NULL on OpenBSD/FreeBSD
+diff --git a/slstatus.h b/slstatus.h
+index 41f55d3..d3c5156 100644
+--- a/slstatus.h
++++ b/slstatus.h
+@@ -4,6 +4,7 @@
+ const char *battery_perc(const char *);
+ const char *battery_remaining(const char *);
+ const char *battery_state(const char *);
++const char *battery_icon(const char *);
+ 
+ /* cat */
+ const char *cat(const char *path);
+@@ -78,6 +79,7 @@ const char *uid(const char *unused);
+ const char *username(const char *unused);
+ 
+ /* volume */
++const char *vol_icon(const char *card);
+ const char *vol_perc(const char *card);
+ const char *alsa_master_vol(const char *unused);
+ 
+-- 
+2.56.1
+

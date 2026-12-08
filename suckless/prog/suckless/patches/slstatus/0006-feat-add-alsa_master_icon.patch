@@ -1,0 +1,136 @@
+From c4bc2e46a2e87c5e8f1d1b7a4cd90430697c8798 Mon Sep 17 00:00:00 2001
+From: Juan Alberto Regalado Galvan <00jarg@gmail.com>
+Date: Tue, 8 Dec 2026 13:58:23 -0300
+Subject: [PATCH 6/7] feat: add alsa_master_icon
+
+---
+ components/alsa_master_vol.c | 62 ++++++++++++++++++++++--------------
+ config.def.h                 |  3 +-
+ slstatus.h                   |  1 +
+ 3 files changed, 41 insertions(+), 25 deletions(-)
+
+diff --git a/components/alsa_master_vol.c b/components/alsa_master_vol.c
+index 189e5a2..42ac7cf 100644
+--- a/components/alsa_master_vol.c
++++ b/components/alsa_master_vol.c
+@@ -1,12 +1,30 @@
+ /* Created by William Rabbermann */
+ #include <stdio.h>
++#include <stdlib.h>
+ #include <stdbool.h>
+ #include <string.h>
++#include "../slstatus.h"
+ #include "../util.h"
+ 
+ #define TMP_BUF_SIZE 14
+ #define VOL_BUF_SIZE 5
+ 
++const char *
++alsa_master_icon(const char *unused)
++{
++	bool is_muted;
++	const char *perc;
++	static const char *icons[] = { "󰕿", "󰖀", "󰕾" };
++	unsigned long ul_perc;
++
++	if (!(perc = alsa_master_vol(NULL)))
++		return NULL;
++	is_muted = perc[0] == 'M';
++	ul_perc = strtoul(is_muted ? perc+1 : perc, NULL, 10);
++
++	return bprintf("%s %d", is_muted ? "󰝟" : icons[ul_perc > 100 ? 2 : ul_perc / 34], ul_perc);
++}
++
+ const char *
+ alsa_master_vol(const char *unused)
+ {
+@@ -14,7 +32,7 @@ alsa_master_vol(const char *unused)
+ 	char tmp_buf[TMP_BUF_SIZE];
+ 	short b;
+ 	unsigned short i = 0;
+-	
++
+ 	FILE *fp = popen("amixer get Master | tail -c13", "r");
+ 	char ch;
+ 	while ((ch = fgetc(fp)) != EOF && i < TMP_BUF_SIZE)
+@@ -34,31 +52,27 @@ alsa_master_vol(const char *unused)
+ 		}
+ 		b--;
+ 	}
+-	
+-	if (MASTER_IS_MUTED) return bprintf("MUTE");
+-	else
++
++	char vol_buf[VOL_BUF_SIZE];
++	while (b >= 0)
+ 	{
+-		char vol_buf[VOL_BUF_SIZE];
+-		while (b >= 0)
+-		{
+-			if ('[' == tmp_buf[b])
+-				break;	
+-			b--;
+-		}
+-		
+-		i = 0;
+-		while (i < VOL_BUF_SIZE)
++		if ('[' == tmp_buf[b])
++			break;
++		b--;
++	}
++
++	i = 0;
++	while (i < VOL_BUF_SIZE)
++	{
++		b++;
++		if (']' == tmp_buf[b])
+ 		{
+-			b++;
+-			if (']' == tmp_buf[b])
+-			{
+-				vol_buf[i] = '\0'; 
+-				break;
+-			}
+-			else
+-				vol_buf[i++] = tmp_buf[b];
++			vol_buf[i] = '\0';
++			break;
+ 		}
+-		
+-		return bprintf("%s", vol_buf);
++		else
++			vol_buf[i++] = tmp_buf[b];
+ 	}
++
++	return bprintf("%s%s", MASTER_IS_MUTED ? "M": "", vol_buf);
+ }
+diff --git a/config.def.h b/config.def.h
+index 4e0a74d..b186cde 100644
+--- a/config.def.h
++++ b/config.def.h
+@@ -63,8 +63,9 @@ static const char unknown_str[] = "n/a";
+  * username            username of current user        NULL
+  * vol_icon            vol_perc with an icon           mixer file (/dev/mixer)
+  *                                                     NULL on OpenBSD/FreeBSD
+- * alsa_master_vol     ALSA Master device volume       NULL
+  * vol_perc            OSS/ALSA volume in percent      mixer file (/dev/mixer)
++ * alsa_master_icon    ALSA Master device volume icon  NULL
++ * alsa_master_vol     ALSA Master device volume       NULL
+  *                                                     NULL on OpenBSD/FreeBSD
+  * wifi_essid          WiFi ESSID                      interface name (wlan0)
+  * wifi_perc           WiFi signal in percent          interface name (wlan0)
+diff --git a/slstatus.h b/slstatus.h
+index d3c5156..853c50b 100644
+--- a/slstatus.h
++++ b/slstatus.h
+@@ -81,6 +81,7 @@ const char *username(const char *unused);
+ /* volume */
+ const char *vol_icon(const char *card);
+ const char *vol_perc(const char *card);
++const char *alsa_master_icon(const char *unused);
+ const char *alsa_master_vol(const char *unused);
+ 
+ /* wifi */
+-- 
+2.56.1
+
