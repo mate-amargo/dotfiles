@@ -137,6 +137,7 @@ call plug#begin('~/.vim/plugged')
   Plug 'skywind3000/vim-quickui'
   Plug 'mattn/calendar-vim'
   Plug 'vimwiki/vimwiki'
+  Plug 'kaarmu/typst.vim'
 
 call plug#end()
 
