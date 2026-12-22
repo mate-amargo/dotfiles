@@ -112,6 +112,8 @@ augroup VimwikiDiaryAutoTemplate
   autocmd BufNewFile ~/docs/vimwiki/diary/????-??-??.md call s:CreateDiaryTemplate()
 augroup END
 
+autocmd BufWinEnter ~/docs/vimwiki/diary/diary.md VimwikiDiaryGenerateLinks
+
 " vim-plug plugin manager
 call plug#begin('~/.vim/plugged')
 
