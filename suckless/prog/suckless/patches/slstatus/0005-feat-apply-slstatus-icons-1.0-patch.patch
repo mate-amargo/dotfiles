@@ -1,7 +1,7 @@
 From 48d9b120064c3fa9536d5581f170b2f2f5b700a3 Mon Sep 17 00:00:00 2001
 From: Juan Alberto Regalado Galvan <00jarg@gmail.com>
 Date: Tue, 8 Dec 2026 13:47:03 -0300
-Subject: [PATCH 5/7] feat: apply slstatus-icons-1.0 patch
+Subject: [PATCH 5/9] feat: apply slstatus-icons-1.0 patch
 
 ---
  components/battery.c | 19 +++++++++++++++++++
