@@ -1,7 +1,7 @@
 From 5ad32d2ea5163bd31eabbd7d7c7c7a684754900a Mon Sep 17 00:00:00 2001
 From: Juan Alberto Regalado Galvan <00jarg@gmail.com>
 Date: Wed, 2 Dec 2026 15:49:49 -0300
-Subject: [PATCH 12/12] feat: apply
+Subject: [PATCH 12/14] feat: apply
  st-scrollback-reflow-standalone-extended-0.9.3 patch
 
 ---

@@ -1,0 +1,60 @@
+From 5a6e13c8a4957829539677f43ce69a4fed294e5c Mon Sep 17 00:00:00 2001
+From: Juan Alberto Regalado Galvan <00jarg@gmail.com>
+Date: Wed, 23 Dec 2026 00:02:47 -0300
+Subject: [PATCH 13/14] feat: add scrollback keybinds
+
+---
+ config.def.h | 14 +++++++++-----
+ st.h         |  2 +-
+ 2 files changed, 10 insertions(+), 6 deletions(-)
+
+diff --git a/config.def.h b/config.def.h
+index c95d279..c5c7e66 100644
+--- a/config.def.h
++++ b/config.def.h
+@@ -193,6 +193,11 @@ static MouseShortcut mshortcuts[] = {
+ 	{ XK_ANY_MOD,           Button5, ttysend,        {.s = "\005"} },
+ };
+ 
++/*
++ * The amount of lines scrollback can hold before it wraps around.
++ */
++unsigned int const scrollback_lines = 10000;
++
+ /* Internal keyboard shortcuts. */
+ #define MODKEY Mod1Mask
+ #define TERMMOD (ControlMask|ShiftMask)
+@@ -214,6 +219,10 @@ static Shortcut shortcuts[] = {
+ 	{ MODKEY,               XK_u,           copyurl,        {.i =  0} },
+ 	{ MODKEY|ShiftMask,     XK_U,           copyurl,        {.i =  1} },
+ 	{ MODKEY,               XK_o,           opencopied,     {.v = "xdg-open"} },
++	{ ShiftMask,            XK_Page_Up,     kscrollup,      {.i = 10} },
++	{ ShiftMask,            XK_Page_Down,   kscrolldown,    {.i = 10} },
++	{ ShiftMask,            XK_Home,        kscrollup,      {.i = scrollback_lines} },
++	{ ShiftMask,            XK_End,         kscrolldown,    {.i = scrollback_lines} },
+ };
+ 
+ /*
+@@ -485,8 +494,3 @@ static char ascii_printable[] =
+ 	" !\"#$%&'()*+,-./0123456789:;<=>?"
+ 	"@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_"
+ 	"`abcdefghijklmnopqrstuvwxyz{|}~";
+-
+-/*
+- * The amount of lines scrollback can hold before it wraps around.
+- */
+-unsigned int scrollback_lines = 5000;
+diff --git a/st.h b/st.h
+index 9f46cf0..4378981 100644
+--- a/st.h
++++ b/st.h
+@@ -132,5 +132,5 @@ extern unsigned int tabspaces;
+ extern unsigned int defaultfg;
+ extern unsigned int defaultbg;
+ extern unsigned int defaultcs;
+-extern unsigned int scrollback_lines;
++extern unsigned int const scrollback_lines;
+ extern float alpha, alphaUnfocused;
+-- 
+2.56.1
+
