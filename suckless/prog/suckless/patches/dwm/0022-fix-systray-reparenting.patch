@@ -1,0 +1,28 @@
+From 5e23037d83384961f0962eb6f03908b9a71e266f Mon Sep 17 00:00:00 2001
+From: Juan Alberto Regalado Galvan <00jarg@gmail.com>
+Date: Wed, 9 Dec 2026 16:44:00 -0300
+Subject: [PATCH 22/24] fix: systray reparenting
+
+---
+ dwm.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/dwm.c b/dwm.c
+index c845ace..c6d7fec 100644
+--- a/dwm.c
++++ b/dwm.c
+@@ -700,10 +700,10 @@ clientmessage(XEvent *e)
+ 			updatesystrayicongeom(c, wa.width, wa.height);
+ 			XAddToSaveSet(dpy, c->win);
+ 			XSelectInput(dpy, c->win, StructureNotifyMask | PropertyChangeMask | ResizeRedirectMask);
+-			XReparentWindow(dpy, c->win, systray->win, 0, 0);
+ 			/* use parents background color */
+ 			swa.background_pixel  = scheme[SchemeNorm][ColBg].pixel;
+ 			XChangeWindowAttributes(dpy, c->win, CWBackPixel, &swa);
++			XReparentWindow(dpy, c->win, systray->win, 0, 0);
+ 			sendevent(c->win, xatom[Xembed], StructureNotifyMask, CurrentTime, XEMBED_EMBEDDED_NOTIFY, 0 , systray->win, XEMBED_EMBEDDED_VERSION);
+ 			/* FIXME not sure if I have to send these events, too */
+ 			sendevent(c->win, xatom[Xembed], StructureNotifyMask, CurrentTime, XEMBED_FOCUS_IN, 0 , systray->win, XEMBED_EMBEDDED_VERSION);
+-- 
+2.56.1
+

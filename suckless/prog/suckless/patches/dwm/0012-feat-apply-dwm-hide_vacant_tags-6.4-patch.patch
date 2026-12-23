@@ -1,7 +1,7 @@
 From d927e078716e77a9632b009a915dc008a57f8c5a Mon Sep 17 00:00:00 2001
 From: Juan Alberto Regalado Galvan <00jarg@gmail.com>
 Date: Fri, 2 Oct 2026 00:01:29 -0300
-Subject: [PATCH 12/20] feat: apply dwm-hide_vacant_tags-6.4 patch
+Subject: [PATCH 12/24] feat: apply dwm-hide_vacant_tags-6.4 patch
 
 ---
  dwm.c | 19 ++++++++++++-------

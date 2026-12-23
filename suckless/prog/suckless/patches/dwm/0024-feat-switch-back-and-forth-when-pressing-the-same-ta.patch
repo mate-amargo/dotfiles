@@ -1,0 +1,28 @@
+From 08a92a970b69944efd6f9fa0703e468a36a1780c Mon Sep 17 00:00:00 2001
+From: Juan Alberto Regalado Galvan <00jarg@gmail.com>
+Date: Wed, 23 Dec 2026 00:37:11 -0300
+Subject: [PATCH 24/24] feat: switch back and forth when pressing the same tag
+
+---
+ dwm.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/dwm.c b/dwm.c
+index 106c595..08a3159 100644
+--- a/dwm.c
++++ b/dwm.c
+@@ -2740,8 +2740,10 @@ view(const Arg *arg)
+ 	int i;
+ 	unsigned int tmptag;
+ 
+-	if ((arg->ui & TAGMASK) == selmon->tagset[selmon->seltags])
++	if ((arg->ui & TAGMASK) == selmon->tagset[selmon->seltags]) {
++		view(&(const Arg){0});
+ 		return;
++	}
+ 	selmon->seltags ^= 1; /* toggle sel tagset */
+ 	if (arg->ui & TAGMASK) {
+ 		selmon->tagset[selmon->seltags] = arg->ui & TAGMASK;
+-- 
+2.56.1
+

@@ -1,7 +1,7 @@
 From 54f9f231e6eda117f3bf82f8e64707e216548540 Mon Sep 17 00:00:00 2001
 From: Juan Alberto Regalado Galvan <00jarg@gmail.com>
 Date: Wed, 2 Dec 2026 15:28:20 -0300
-Subject: [PATCH 16/20] feat: apply dwm-pertag-20200914-61bb8b2 patch
+Subject: [PATCH 16/24] feat: apply dwm-pertag-20200914-61bb8b2 patch
 
 ---
  dwm.c | 88 +++++++++++++++++++++++++++++++++++++++++++++++++++++++----
