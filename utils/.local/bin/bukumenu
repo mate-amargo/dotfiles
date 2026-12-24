@@ -1,3 +1,5 @@
-#!/bin/sh
+#!/usr/bin/env bash
 
-buku -p -f 3 | tr '\t' ' ' | dmenu | cut -d' ' -f1 | xargs --no-run-if-empty buku --nostdin -o
+DMENU_CMD=("${@:-dmenu}")
+
+buku -p -f 3 | tr '\t' ' ' | "${DMENU_CMD[@]}" | cut -d' ' -f1 | xargs --no-run-if-empty buku --nostdin -o
