@@ -1,5 +1,5 @@
-#!/usr/bin/env bash
+#!/usr/bin/env sh
 
-DMENU_CMD=("${@:-dmenu}")
+[ "$#" -eq 0 ] && set -- dmenu
 
-buku -p -f 3 | tr '\t' ' ' | "${DMENU_CMD[@]}" | cut -d' ' -f1 | xargs --no-run-if-empty buku --nostdin -o
+buku -p -f 3 | tr '\t' ' ' | "$@" | cut -d' ' -f1 | xargs --no-run-if-empty buku --nostdin -o
