@@ -4,7 +4,7 @@
 
 - [ ] alsa
 - [x] alsa master
-- [ ] backlight
+- [x] backlight
 - [ ] battery notify
 - [ ] diskio
 - [ ] dyn battery

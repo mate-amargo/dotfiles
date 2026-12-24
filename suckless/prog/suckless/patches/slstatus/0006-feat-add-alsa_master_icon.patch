@@ -1,7 +1,7 @@
 From c4bc2e46a2e87c5e8f1d1b7a4cd90430697c8798 Mon Sep 17 00:00:00 2001
 From: Juan Alberto Regalado Galvan <00jarg@gmail.com>
 Date: Tue, 8 Dec 2026 13:58:23 -0300
-Subject: [PATCH 6/9] feat: add alsa_master_icon
+Subject: [PATCH 06/10] feat: add alsa_master_icon
 
 ---
  components/alsa_master_vol.c | 62 ++++++++++++++++++++++--------------
