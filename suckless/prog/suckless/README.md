@@ -34,14 +34,6 @@ Then, apply all the patches from `~/prog/suckless/patches/<project>/*.patch`, e.
 
 And that's it, compile and install.
 
-## Generating new patches
-
-To generate the patches, run:
-
-```console
-~/prog/suckless/<project> $ git format-patch origin/master..HEAD -o ~/prog/suckless/patches/<project>
-```
-
 ## Pulling in changes from the suckless upstream
 
 To update the patches, first fetch the upstream changes:
@@ -62,11 +54,20 @@ Resolve any conflicts that may appear.
 Here `git am --show-current-patch=diff | git apply --reject` can be helpful to
 apply patches that fail and fix things by hand.
 
-Once everything is applied, remove the old patches, and generate the new ones:
+Once everything is applied, remove the old patches, and generate the new ones (see the next section).
+
+## (Re)Generating patches
+
+To generate the patches, run:
 
 ```console
-~/prog/suckless/dwm $ rm -f ~/prog/suckless/patches/dwm/*.patch
-~/prog/suckless/dwm $ git format-patch origin/master..HEAD -o ~/prog/suckless/patches/dwm
+~/prog/suckless/<project> $ git format-patch origin/master..HEAD -o ~/prog/suckless/patches/<project>
+```
+
+When re-generating patches, make sure to remove the old ones, in zsh, you can do it easily like this:
+
+```console
+~/prog/suckless/dwm $ rm -rf ../patches/${PWD:t}/*.patch && git format-patch origin/master..HEAD -o ../patches/${PWD:t}
 ```
 
 Lastly, make sure to update the base pointer for the patches, with:
