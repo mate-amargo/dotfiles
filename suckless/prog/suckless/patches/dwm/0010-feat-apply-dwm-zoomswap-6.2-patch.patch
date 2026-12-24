@@ -1,7 +1,7 @@
 From aa2b19cc2676e40f917d0f139cc58d2260409ba3 Mon Sep 17 00:00:00 2001
 From: Juan Alberto Regalado Galvan <00jarg@gmail.com>
 Date: Thu, 1 Oct 2026 19:07:39 -0300
-Subject: [PATCH 10/24] feat: apply dwm-zoomswap-6.2 patch
+Subject: [PATCH 10/25] feat: apply dwm-zoomswap-6.2 patch
 
 ---
  dwm.c | 53 ++++++++++++++++++++++++++++++++++++++++-------------

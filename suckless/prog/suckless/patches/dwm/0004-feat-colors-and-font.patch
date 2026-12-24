@@ -1,7 +1,7 @@
 From 87b41bd84ca593abd8d0814692958fc7539de1d4 Mon Sep 17 00:00:00 2001
 From: Juan Alberto Regalado Galvan <00jarg@gmail.com>
 Date: Sun, 22 Nov 2026 18:44:39 -0300
-Subject: [PATCH 04/24] feat: colors and font
+Subject: [PATCH 04/25] feat: colors and font
 
 ---
  config.def.h | 15 ++++++++-------
